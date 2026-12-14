@@ -3,6 +3,8 @@ let clicks = parseInt(localStorage.getItem('clicks')) || 0;
 let workLevel = parseInt(localStorage.getItem('workLevel')) || 0;
 let clickLevel = parseInt(localStorage.getItem('clickLevel')) || 0;
 
+console.log('Загружено: coins=', coins, 'workLevel=', workLevel);
+
 const coinsEl = document.getElementById('coins');
 const clicksEl = document.getElementById('clicks');
 const btn = document.getElementById('clickBtn');
@@ -20,20 +22,12 @@ const clickPowerEl = document.getElementById('clickPower');
 
 const WORK_BASE = 100;
 const CLICK_BASE = 50;
-const OFFLINE_RATE = 0.5; // 0.5 монеты в секунду за уровень работы
-const OFFLINE_MAX_TIME = 15 * 60 * 60 * 1000; // 15 часов
+const OFFLINE_RATE = 0.5;
+const OFFLINE_MAX_TIME = 15 * 60 * 60 * 1000;
 
-function getWorkPrice() {
-    return WORK_BASE * Math.pow(2, workLevel);
-}
-
-function getClickPrice() {
-    return CLICK_BASE * Math.pow(2, clickLevel);
-}
-
-function getClickPower() {
-    return 1 + clickLevel;
-}
+function getWorkPrice() { return WORK_BASE * Math.pow(2, workLevel); }
+function getClickPrice() { return CLICK_BASE * Math.pow(2, clickLevel); }
+function getClickPower() { return 1 + clickLevel; }
 
 function updateUI() {
     coinsEl.textContent = coins;
@@ -44,47 +38,44 @@ function updateUI() {
     clickLevelEl.textContent = clickLevel;
     workIncomeEl.textContent = workLevel;
     clickPowerEl.textContent = getClickPower();
-
     buyWork.disabled = coins < getWorkPrice();
     buyClick.disabled = coins < getClickPrice();
 }
 
-// --- ОФЛАЙН-ЗАРАБОТОК ---
-// Сначала проверяем офлайн, потом показываем UI
 function checkOfflineEarnings() {
     const lastExit = parseInt(localStorage.getItem('lastExit')) || 0;
+    console.log('Проверка офлайна: lastExit=', lastExit, 'workLevel=', workLevel);
     if (lastExit > 0 && workLevel > 0) {
         const now = Date.now();
         const elapsed = now - lastExit;
+        console.log('Прошло времени (мс):', elapsed);
         if (elapsed > 0) {
             const cappedElapsed = Math.min(elapsed, OFFLINE_MAX_TIME);
             const earned = Math.floor((cappedElapsed / 1000) * workLevel * OFFLINE_RATE);
+            console.log('Заработано:', earned);
             if (earned > 0) {
                 coins += earned;
                 localStorage.setItem('coins', coins);
-                alert(`Пока тебя не было (${Math.floor(cappedElapsed / 60000)} мин), ты заработал ${earned} монет!`);
+                alert(`Пока тебя не было, ты заработал ${earned} монет!`);
             }
         }
     }
-    // Сохраняем новое время выхода
     localStorage.setItem('lastExit', Date.now());
+    console.log('Сохранено new lastExit=', Date.now());
 }
 
-// Запускаем проверку сразу после загрузки данных
 checkOfflineEarnings();
 updateUI();
 
-// Сохраняем время выхода при закрытии/уходе
 window.addEventListener('beforeunload', () => {
     localStorage.setItem('lastExit', Date.now());
+    console.log('beforeunload: сохранено lastExit');
 });
 
-// Периодически сохраняем время, чтобы не потерять при аварийном закрытии
 setInterval(() => {
     localStorage.setItem('lastExit', Date.now());
 }, 10000);
 
-// Клик
 btn.addEventListener('click', () => {
     coins += getClickPower();
     clicks++;
@@ -93,14 +84,8 @@ btn.addEventListener('click', () => {
     updateUI();
 });
 
-// Магазин
-openShopBtn.addEventListener('click', () => {
-    shopModal.classList.remove('hidden');
-});
-
-closeShopBtn.addEventListener('click', () => {
-    shopModal.classList.add('hidden');
-});
+openShopBtn.addEventListener('click', () => shopModal.classList.remove('hidden'));
+closeShopBtn.addEventListener('click', () => shopModal.classList.add('hidden'));
 
 buyWork.addEventListener('click', () => {
     const price = getWorkPrice();
@@ -124,7 +109,6 @@ buyClick.addEventListener('click', () => {
     }
 });
 
-// Онлайн-автокликер
 setInterval(() => {
     if (workLevel > 0) {
         coins += workLevel;
