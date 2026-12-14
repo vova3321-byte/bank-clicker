@@ -1,0 +1,36 @@
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+body {
+    background: #0a0a1a;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app { text-align: center; padding: 20px; width: 100%; max-width: 400px; }
+
+h1 { font-size: 28px; margin-bottom: 20px; color: gold; }
+
+.coins { font-size: 32px; margin-bottom: 30px; }
+
+.click-btn {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, gold, orange);
+    border: none;
+    font-size: 28px;
+    font-weight: bold;
+    color: black;
+    box-shadow: 0 0 30px rgba(255,215,0,0.5);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.click-btn:active { transform: scale(0.95); }
+
+.stats { margin-top: 20px; font-size: 18px; color: #aaa; }
