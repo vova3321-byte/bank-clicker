@@ -20,10 +20,8 @@ const clickPowerEl = document.getElementById('clickPower');
 
 const WORK_BASE = 100;
 const CLICK_BASE = 50;
-
-// Офлайн-заработок
 const OFFLINE_RATE = 0.5; // 0.5 монеты в секунду за уровень работы
-const OFFLINE_MAX_TIME = 8 * 60 * 60 * 1000; // Максимум 8 часов офлайна
+const OFFLINE_MAX_TIME = 15 * 60 * 60 * 1000; // 15 часов
 
 function getWorkPrice() {
     return WORK_BASE * Math.pow(2, workLevel);
@@ -51,7 +49,8 @@ function updateUI() {
     buyClick.disabled = coins < getClickPrice();
 }
 
-// Проверяем офлайн-заработок при загрузке
+// --- ОФЛАЙН-ЗАРАБОТОК ---
+// Сначала проверяем офлайн, потом показываем UI
 function checkOfflineEarnings() {
     const lastExit = parseInt(localStorage.getItem('lastExit')) || 0;
     if (lastExit > 0 && workLevel > 0) {
@@ -63,20 +62,27 @@ function checkOfflineEarnings() {
             if (earned > 0) {
                 coins += earned;
                 localStorage.setItem('coins', coins);
-                alert(`Пока тебя не было, ты заработал ${earned} монет!`);
+                alert(`Пока тебя не было (${Math.floor(cappedElapsed / 60000)} мин), ты заработал ${earned} монет!`);
             }
         }
     }
+    // Сохраняем новое время выхода
     localStorage.setItem('lastExit', Date.now());
 }
 
-// Сохраняем время выхода при закрытии
+// Запускаем проверку сразу после загрузки данных
+checkOfflineEarnings();
+updateUI();
+
+// Сохраняем время выхода при закрытии/уходе
 window.addEventListener('beforeunload', () => {
     localStorage.setItem('lastExit', Date.now());
 });
 
-// При загрузке проверяем офлайн
-checkOfflineEarnings();
+// Периодически сохраняем время, чтобы не потерять при аварийном закрытии
+setInterval(() => {
+    localStorage.setItem('lastExit', Date.now());
+}, 10000);
 
 // Клик
 btn.addEventListener('click', () => {
@@ -118,7 +124,7 @@ buyClick.addEventListener('click', () => {
     }
 });
 
-// Онлайн-автокликер (1 монета в секунду за уровень)
+// Онлайн-автокликер
 setInterval(() => {
     if (workLevel > 0) {
         coins += workLevel;
@@ -126,5 +132,3 @@ setInterval(() => {
         updateUI();
     }
 }, 1000);
-
-updateUI();
