@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bank Clicker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a1a">
+</head>
+<body>
+    <div class="app">
+        <h1>💰 Bank Clicker</h1>
+        <div class="coins"><span id="coins">0</span> монет</div>
+        <button id="clickBtn" class="click-btn">КЛИК</button>
+        <div class="stats">Кликов: <span id="clicks">0</span></div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
