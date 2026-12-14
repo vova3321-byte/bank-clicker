@@ -14,6 +14,24 @@
         <div class="coins"><span id="coins">0</span> монет</div>
         <button id="clickBtn" class="click-btn">КЛИК</button>
         <div class="stats">Кликов: <span id="clicks">0</span></div>
+
+        <button id="openShop" class="open-shop-btn">🛒 Магазин</button>
+
+        <!-- Модальное окно магазина -->
+        <div id="shopModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>🛒 Магазин</h2>
+                <div class="shop-item">
+                    <button id="buyWork" class="buy-btn">Работа (автокликер) — <span id="workPrice">100</span></button>
+                    <span class="owned">Уровень: <span id="workLevel">0</span> (доход: <span id="workIncome">0</span>/сек)</span>
+                </div>
+                <div class="shop-item">
+                    <button id="buyClick" class="buy-btn">Кликер (+1 за клик) — <span id="clickPrice">50</span></button>
+                    <span class="owned">Уровень: <span id="clickLevel">0</span> (сила клика: <span id="clickPower">1</span>)</span>
+                </div>
+                <button id="closeShop" class="close-btn">Закрыть</button>
+            </div>
+        </div>
     </div>
     <script src="script.js"></script>
     <script>
